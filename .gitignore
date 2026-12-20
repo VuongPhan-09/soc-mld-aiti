@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.zip
+eve.json
+*.pcap
+.env
+.DS_Store

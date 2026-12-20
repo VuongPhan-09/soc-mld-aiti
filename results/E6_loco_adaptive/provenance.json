@@ -1,0 +1,63 @@
+{
+  "data_source": "REAL",
+  "from_run": "/home/anon/SOC-MLD_work/data/decisive_3day/E6_loco_adaptive",
+  "traces_file": "/home/anon/SOC-MLD_work/data/traces_3day.csv",
+  "train_args": {
+    "traces": "/home/anon/SOC-MLD_work/data/traces_3day.csv",
+    "algos": [
+      "ppo"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "timesteps": 200000,
+    "reward_mode": "sparse",
+    "benign_ratio": 0.5,
+    "test_frac": 0.3,
+    "split_seed": 0,
+    "holdout_scenarios": [
+      "ADV_LOWSLOW",
+      "ADV_MIMIC",
+      "ADV_ROTATE",
+      "ADV_WAIT",
+      "SLOWLORIS",
+      "UA_ROTATION",
+      "UA_SPOOF"
+    ],
+    "test_runs": [],
+    "train_runs": [],
+    "eval_episodes": 2000,
+    "soft_fp_penalty": 0.0,
+    "dense_variant": "default",
+    "drop_groups": [],
+    "actions": null,
+    "out": "/home/anon/SOC-MLD_work/data/decisive_3day/E6_loco_adaptive"
+  },
+  "args": {
+    "run_dir": "/home/anon/SOC-MLD_work/data/decisive_3day/E6_loco_adaptive",
+    "traces": null,
+    "repeats": 10,
+    "bootstrap": 10000,
+    "seed": 0,
+    "max_steps": 12,
+    "out": "/home/anon/SOC-MLD_work/data/decisive_3day/E6_loco_adaptive/sup"
+  },
+  "supervised": {
+    "sup_rf": {
+      "tau": 0.65,
+      "train_oof_S": 0.9891696750902527,
+      "train_oof_F": 0.042071197411003236
+    },
+    "sup_hgb": {
+      "tau": 0.65,
+      "train_oof_S": 1.0,
+      "train_oof_F": 0.045307443365695796
+    }
+  },
+  "eval_seed0": 200000,
+  "finished": "2026-12-20T05:55:08"
+}

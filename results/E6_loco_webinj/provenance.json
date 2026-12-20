@@ -1,0 +1,71 @@
+{
+  "data_source": "REAL",
+  "from_run": "/home/anon/SOC-MLD_work/data/decisive_3day/E6_loco_webinj",
+  "traces_file": "/home/anon/SOC-MLD_work/data/traces_3day.csv",
+  "train_args": {
+    "traces": "/home/anon/SOC-MLD_work/data/traces_3day.csv",
+    "algos": [
+      "ppo"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "timesteps": 200000,
+    "reward_mode": "sparse",
+    "benign_ratio": 0.5,
+    "test_frac": 0.3,
+    "split_seed": 0,
+    "holdout_scenarios": [
+      "SQLI_ATTEMPT",
+      "SQLMAP",
+      "SQLI_EVASION",
+      "SQLMAP_EVASION",
+      "XSS_ATTEMPT",
+      "REFLECTED_XSS",
+      "XSS_EVASION",
+      "LFI_ATTEMPT",
+      "LFI_EVASION",
+      "PATH_TRAVERSAL",
+      "CMD_INJECTION",
+      "SSRF_ATTEMPT",
+      "HPP_ATTACK",
+      "HEADER_INJECTION",
+      "HTTP_SMUGGLING"
+    ],
+    "test_runs": [],
+    "train_runs": [],
+    "eval_episodes": 2000,
+    "soft_fp_penalty": 0.0,
+    "dense_variant": "default",
+    "drop_groups": [],
+    "actions": null,
+    "out": "/home/anon/SOC-MLD_work/data/decisive_3day/E6_loco_webinj"
+  },
+  "args": {
+    "run_dir": "/home/anon/SOC-MLD_work/data/decisive_3day/E6_loco_webinj",
+    "traces": null,
+    "repeats": 10,
+    "bootstrap": 10000,
+    "seed": 0,
+    "max_steps": 12,
+    "out": "/home/anon/SOC-MLD_work/data/decisive_3day/E6_loco_webinj/sup"
+  },
+  "supervised": {
+    "sup_rf": {
+      "tau": 0.6,
+      "train_oof_S": 0.9787556904400607,
+      "train_oof_F": 0.038834951456310676
+    },
+    "sup_hgb": {
+      "tau": 0.95,
+      "train_oof_S": 0.952959028831563,
+      "train_oof_F": 0.016181229773462782
+    }
+  },
+  "eval_seed0": 200000,
+  "finished": "2026-12-20T05:04:28"
+}

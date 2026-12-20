@@ -1,0 +1,16 @@
+nohup: ignoring input
+[2026-12-20 02:51:13] BAT DAU E1_main
+[2026-12-20 03:25:41] XONG    E1_main
+[2026-12-20 03:25:41] BAT DAU E6_loco_flood
+[2026-12-20 03:51:41] XONG    E6_loco_flood
+[2026-12-20 03:51:41] BAT DAU E6_loco_scan
+[2026-12-20 04:16:04] XONG    E6_loco_scan
+[2026-12-20 04:16:04] BAT DAU E6_loco_webrecon
+[2026-12-20 04:40:11] XONG    E6_loco_webrecon
+[2026-12-20 04:40:12] BAT DAU E6_loco_webinj
+[2026-12-20 05:04:29] XONG    E6_loco_webinj
+[2026-12-20 05:04:29] BAT DAU E6_loco_webauth
+[2026-12-20 05:29:03] XONG    E6_loco_webauth
+[2026-12-20 05:29:03] BAT DAU E6_loco_adaptive
+[2026-12-20 05:55:08] XONG    E6_loco_adaptive
+[2026-12-20 05:55:08] HOAN TAT DECISIVE
