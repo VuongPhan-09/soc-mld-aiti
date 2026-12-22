@@ -1,0 +1,16 @@
+{
+  "best_params": {
+    "net_arch": "128_128",
+    "learning_rate": 0.0007544890712987647,
+    "n_steps": 4096,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.1,
+    "ent_coef": 0.0001287961344114124,
+    "vf_coef": 0.2589388330955813
+  },
+  "val_det": 0.884,
+  "val_fp": 0.08933333333333333
+}

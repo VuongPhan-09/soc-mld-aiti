@@ -1,0 +1,15 @@
+{
+  "best_params": {
+    "net_arch": "128_128",
+    "learning_rate": 0.0008065630681549227,
+    "buffer_size": 100000,
+    "batch_size": 128,
+    "gamma": 0.99,
+    "train_freq": 8,
+    "target_update_interval": 1000,
+    "exploration_fraction": 0.3,
+    "exploration_final_eps": 0.02
+  },
+  "val_det": 0.9866666666666667,
+  "val_fp": 0.02666666666666667
+}

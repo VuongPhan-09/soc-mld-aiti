@@ -1,0 +1,58 @@
+{
+  "data_source": "REAL",
+  "from_run": "/home/anon/SOC-MLD_work/data/cic_main",
+  "traces_file": "/home/anon/SOC-MLD_work/data/cic_traces.csv",
+  "train_args": {
+    "traces": "../data/cic_traces.csv",
+    "algos": [
+      "ppo",
+      "dqn"
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "timesteps": 200000,
+    "reward_mode": "sparse",
+    "benign_ratio": 0.5,
+    "test_frac": 0.3,
+    "split_seed": 0,
+    "holdout_scenarios": [],
+    "test_runs": [],
+    "train_runs": [],
+    "eval_episodes": 2000,
+    "soft_fp_penalty": 0.0,
+    "dense_variant": "default",
+    "drop_groups": [],
+    "actions": null,
+    "out": "../data/cic_main",
+    "features_file": "cic_feats.txt"
+  },
+  "args": {
+    "run_dir": "../data/cic_main",
+    "traces": null,
+    "repeats": 10,
+    "bootstrap": 2000,
+    "seed": 0,
+    "max_steps": 12,
+    "out": "../data/cic_main/sup",
+    "features_file": "cic_feats.txt"
+  },
+  "supervised": {
+    "sup_rf": {
+      "tau": 0.45,
+      "train_oof_S": 0.9982071656005278,
+      "train_oof_F": 0.001749806373884857
+    },
+    "sup_hgb": {
+      "tau": 0.5,
+      "train_oof_S": 0.9993115515906027,
+      "train_oof_F": 0.0020079745274088523
+    }
+  },
+  "eval_seed0": 200000,
+  "finished": "2026-12-21T00:49:39"
+}

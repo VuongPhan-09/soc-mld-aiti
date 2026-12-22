@@ -81,7 +81,16 @@ def main():
     ap.add_argument("--actions", nargs="*", default=None, choices=list(ACTION_IDS),
                     help="gioi han khong gian hanh dong, vd: Allow Block")
     ap.add_argument("--out", default="results/run")
+    ap.add_argument("--features-file", default=None,
+                    help="file .txt liet ke ten cot dac trung (1 dong/ten). "
+                         "Mac dinh = 41 dac trung SOC-MLD. Dung cho dataset khac (vd CIC).")
     a = ap.parse_args()
+
+    feat_cols = None
+    if a.features_file:
+        with open(a.features_file, encoding="utf-8") as f:
+            feat_cols = [ln.strip() for ln in f if ln.strip()]
+        print(f"[FEATURES] dung {len(feat_cols)} dac trung tuy bien tu {a.features_file}")
 
     started = datetime.now().isoformat(timespec="seconds")
     dummy = "DUMMY" in os.path.basename(a.traces).upper()
@@ -96,8 +105,9 @@ def main():
         train_df, test_df = split_by_run(df, a.test_runs, a.train_runs, a.holdout_scenarios)
     else:
         train_df, test_df = split_traces(df, a.test_frac, a.split_seed, a.holdout_scenarios)
-    train_store = TraceStore(train_df)
-    test_store = TraceStore(test_df, norm=(train_store.mean, train_store.std))
+    train_store = TraceStore(train_df, feature_cols=feat_cols)
+    test_store = TraceStore(test_df, norm=(train_store.mean, train_store.std),
+                            feature_cols=feat_cols)
     # Chi vet MAIN moi la mau danh gia; vet phong thu (honeypot/ratelimit) la kho noi
     # dung chung nen co the xuat hien o ca hai phia (split_by_run). Chi cam ro ri vet main.
     _tr_main = {t.trace_id for t in train_store.main_attack + train_store.main_benign}

@@ -151,7 +151,17 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--max-steps", type=int, default=12)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--features-file", default=None,
+                    help="file .txt liet ke ten cot dac trung (mac dinh = 41 SOC-MLD). "
+                         "Phai khop voi file da dung luc train (vd CIC).")
     a = ap.parse_args()
+
+    feat_cols = None
+    if a.features_file:
+        with open(a.features_file, encoding="utf-8") as f:
+            feat_cols = [ln.strip() for ln in f if ln.strip()]
+        print(f"[FEATURES] dung {len(feat_cols)} dac trung tuy bien tu {a.features_file}")
+    FEATS = feat_cols if feat_cols else list(FEATURES)
 
     prov = json.load(open(os.path.join(a.run_dir, "provenance.json"), encoding="utf-8"))
     args = prov["args"]
@@ -170,8 +180,9 @@ def main():
     else:
         train_df, test_df = split_traces(df, args["test_frac"], args["split_seed"],
                                          args.get("holdout_scenarios") or [])
-    train_store = TraceStore(train_df)
-    test_store = TraceStore(test_df, norm=(train_store.mean, train_store.std))
+    train_store = TraceStore(train_df, feature_cols=feat_cols)
+    test_store = TraceStore(test_df, norm=(train_store.mean, train_store.std),
+                            feature_cols=feat_cols)
     drop = args.get("drop_groups") or []
     env_kwargs = dict(reward_mode=args["reward_mode"], benign_ratio=args["benign_ratio"],
                       max_steps=a.max_steps,
@@ -180,8 +191,8 @@ def main():
                       drop_groups=drop)
     actions = [ACTION_IDS[n] for n in prov["actions"]]   # dung hanh dong luc train
     dropped = {f for g in drop for f in LAYER_GROUPS[g]}
-    feats = [f for f in FEATURES if f not in dropped]    # classifier bo cung nhom voi agent
-    feat_idx = [FEATURES.index(f) for f in feats]
+    feats = [f for f in FEATS if f not in dropped]    # classifier bo cung nhom voi agent
+    feat_idx = [FEATS.index(f) for f in feats]
     test_traces = test_store.main_attack + test_store.main_benign
     print(f"Tap kiem tra: {len(test_store.main_attack)} vet tan cong, "
           f"{len(test_store.main_benign)} vet hop le (moi vet = 1 mau)\n")

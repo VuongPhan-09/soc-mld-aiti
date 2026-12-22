@@ -31,13 +31,13 @@ KINDS = ("main", "honeypot", "ratelimit")
 class Trace:
     __slots__ = ("trace_id", "kind", "scenario", "is_attack", "X", "hp", "leak")
 
-    def __init__(self, df):
+    def __init__(self, df, feature_cols=FEATURES):
         df = df.sort_values("step")
         self.trace_id = df["trace_id"].iloc[0]
         self.kind = df["kind"].iloc[0]
         self.scenario = df["scenario"].iloc[0]
         self.is_attack = df["is_attack"].to_numpy(dtype=np.int8)
-        self.X = df[FEATURES].to_numpy(dtype=np.float32)
+        self.X = df[feature_cols].to_numpy(dtype=np.float32)
         # Cot tuy chon chi bat buoc voi dung loai vet can no. Voi loai vet khac,
         # gia tri khong bao gio duoc doc nen dien mac dinh.
         self.hp = self._optional(df, "hp_interaction", "honeypot", 0, np.int8)
@@ -55,22 +55,26 @@ class Trace:
 
 
 class TraceStore:
-    def __init__(self, df: pd.DataFrame, norm=None):
+    def __init__(self, df: pd.DataFrame, norm=None, feature_cols=None):
         """norm: (mean, std) lay tu tap huan luyen. Bat buoc truyen vao khi tao
-        store cho tap kiem tra, de khong ro ri thong ke cua tap kiem tra."""
-        missing = [c for c in REQUIRED if c not in df.columns]
+        store cho tap kiem tra, de khong ro ri thong ke cua tap kiem tra.
+        feature_cols: danh sach cot dac trung (mac dinh = 41 cot FEATURES).
+        Truyen list khac de dung dataset co bo dac trung rieng (vd CIC-IDS2017)."""
+        self.feature_cols = list(feature_cols) if feature_cols is not None else list(FEATURES)
+        required = ["trace_id", "kind", "scenario", "is_attack", "step"] + self.feature_cols
+        missing = [c for c in required if c not in df.columns]
         if missing:
             raise ValueError(f"File traces thieu cot: {missing}")
         bad = set(df["kind"]) - set(KINDS)
         if bad:
             raise ValueError(f"Gia tri kind khong hop le: {bad}")
-        if df[FEATURES].isna().any().any():
+        if df[self.feature_cols].isna().any().any():
             raise ValueError("Dac trung co gia tri NaN")
 
         self.by_kind = {k: [] for k in KINDS}
         self.by_kind_scenario = {k: defaultdict(list) for k in KINDS}
         for _, g in df.groupby(["kind", "trace_id"], sort=False):
-            tr = Trace(g)
+            tr = Trace(g, self.feature_cols)
             self.by_kind[tr.kind].append(tr)
             self.by_kind_scenario[tr.kind][tr.scenario].append(tr)
 

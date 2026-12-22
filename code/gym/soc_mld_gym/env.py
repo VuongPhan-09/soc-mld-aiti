@@ -94,7 +94,8 @@ class SOCMLDEnv(gym.Env):
         self.action_space = gym.spaces.Discrete(len(self.actions))
         # Dac trung da chuan hoa va cat trong [-10, 10]; one-hot trong [0, 1]
         self.observation_space = gym.spaces.Box(
-            low=-10.0, high=10.0, shape=(len(FEATURES) + N_STATUS,), dtype=np.float32)
+            low=-10.0, high=10.0,
+            shape=(len(self.store.feature_cols) + N_STATUS,), dtype=np.float32)
         self._init_seed = seed
 
     # ---------------------------------------------------------------- helpers
@@ -167,7 +168,7 @@ class SOCMLDEnv(gym.Env):
                and a in (REDIRECT, RATELIMIT))
         if a == BLOCK:
             terminated = True
-            next_x = np.zeros(len(FEATURES), dtype=np.float32)
+            next_x = np.zeros(len(self.store.feature_cols), dtype=np.float32)
         else:
             if a == ALLOW or own:
                 self.main_idx += 1
@@ -184,7 +185,7 @@ class SOCMLDEnv(gym.Env):
                     self.s_idx += 1
             if self.s_idx >= len(self.stream):
                 terminated = True  # het vet du lieu
-                next_x = np.zeros(len(FEATURES), dtype=np.float32)
+                next_x = np.zeros(len(self.store.feature_cols), dtype=np.float32)
             else:
                 next_x = self._current_window()
                 if own:
